@@ -6,5 +6,14 @@ namespace DataGuard.Models
 {
     internal class Dataset
     {
+        public List<Record> Records { get; }
+        public Dataset() 
+        { 
+            Records = new List<Record>(); 
+        }
+        public void AddRecord(Record record)
+        {
+            Records.Add(record);
+        }
     }
 }
