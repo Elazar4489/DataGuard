@@ -6,7 +6,7 @@ using System.Text;
 
 namespace DataGuard.Models.Interfaces
 {
-    internal interface IParser
+    public interface IParser
     {
         ParserResult Parse();
     }
