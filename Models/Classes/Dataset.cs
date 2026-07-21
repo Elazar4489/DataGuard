@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace DataGuard.Models
+namespace DataGuard.Models.Classes
 {
-    internal class Dataset
+    public class Dataset
     {
         public List<Record> Records { get; }
         public Dataset() 
