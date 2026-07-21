@@ -21,7 +21,7 @@ namespace DataGuard.orchestrator.Pipeline
             try
             {
                 _mlModel = _modelTrainer.Train(dataset);
-                return TrainingResult.Success();
+                return TrainingResult.Success(dataset.Records.Count);
             }
             catch (TrainingException e)
             {

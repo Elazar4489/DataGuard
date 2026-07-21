@@ -51,7 +51,7 @@ namespace DataGuard.OutputServices.formatters
                 format += $"Error: {trainingResult.Error} \n";
             }
             else
-                format += "Training Model Success!";
+                format += $"Training Model Success! training on: {trainingResult.Lines}";
             return format;
         }
         public string FormatPrediction(Prediction prediction)
