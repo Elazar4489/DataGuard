@@ -7,4 +7,15 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Include="..\git_kodcode\.gitignore" Link=".gitignore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="AppControllers\" />
+    <Folder Include="DataServises\" />
+    <Folder Include="NaiveBayes\" />
+    <Folder Include="Pipelines\" />
+  </ItemGroup>
+
 </Project>
