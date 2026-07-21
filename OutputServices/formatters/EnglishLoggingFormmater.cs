@@ -1,5 +1,6 @@
 using DataGuard.MachineLearningModels;
 using DataGuard.Models.Results;
+using System.IO.Pipelines;
 
 namespace DataGuard.OutputServices.formatters
 {
@@ -7,17 +8,38 @@ namespace DataGuard.OutputServices.formatters
     {
         public string FormatLoading(LoadResult loadResult)
         {
-            string format = "";
+            string format = "\n=== Loading ===\n";
+            if (!loadResult.ExecutedSuccessfully)
+            {
+                format += $"Loading Failed!\n";
+                format += $"Error: {loadResult.Errors} \n";
+            }
+            else
+                format += "Loading From File Success!";
             return format;
         }
         public string FormatSaving(SaveResult saveResult)
         {
-            string format = "";
+            string format = "\n=== Saving ===\n";
+            if (!saveResult.ExecutedSuccessfully)
+            {
+                format += $"Saving Failed!\n";
+                format += $"Error: {saveResult.Errors} \n";
+            }
+            else
+                format += "Saving To File Success!";
             return format;
         }
         public string FormatParsing(ParserResult parserResult)
         {
-            string format = "";
+            string format = "\n=== Parsing ===\n";
+            if (!parserResult.ExecutedSuccessfully)
+            {
+                format += $"Parsing Failed!\n";
+                format += $"Error: {parserResult.Errors} \n";
+            }
+            else
+                format += "Parsing Data Success!";
             return format;
         }
         public string FormatTraining(TrainingResult trainingResult)
