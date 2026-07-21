@@ -1,6 +1,6 @@
 using System.Data;
 using DataGuard.Exceptions;
-using DataGuard.Models;
+using DataGuard.Models.Classes;
 
 namespace DataGuard.MachineLearningModels.NaiveBayes
 {

@@ -1,5 +1,5 @@
 using DataGuard.MachineLearningModels;
-using DataGuard.Models;
+using DataGuard.Models.Classes;
 
 namespace DataGuard.Pipeline
 {
