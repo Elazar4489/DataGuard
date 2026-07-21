@@ -8,6 +8,6 @@ namespace DataGuard.Models.Interfaces
 {
     public interface IParser
     {
-        ParserResult Parse();
+        ParserResult Parse(List<string> rows);
     }
 }

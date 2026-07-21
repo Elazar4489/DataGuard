@@ -8,24 +8,20 @@ namespace DataGuard.Models.Classes
 {
     public class Parser :IParser
     {
-        public LoadResult Rows { get; }
-        public Parser(LoadResult row)
-        {
-            Rows = row;
-        }
 
-        public ParserResult Parse()
+        public ParserResult Parse(List<string> rows)
         {
+
             ParserResult result = new ParserResult();
             try
             {
                 Dataset dataset = new Dataset();
-                string[] keys = Rows.Data[0].Split(',');
-                for (int i = 1; i < Rows.Data.Count; i++)
+                string[] keys = rows[0].Split(',');
+                for (int i = 1; i < rows.Count; i++)
                 {
                     try
                     {
-                        string[] values = Rows.Data[i].Split(',');
+                        string[] values = rows[i].Split(',');
                         Dictionary<string, string> row = Enumerable
                                 .Range(0, keys.Length)
                                 .ToDictionary(i => keys[i], i => values[i]);
