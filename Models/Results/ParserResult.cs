@@ -5,7 +5,7 @@ using System.Text;
 
 namespace DataGuard.Models.Results
 {
-    internal class ParserResult
+    public class ParserResult
     {
         public bool ExecutedSuccessfully { get; }
         public List<string> Errors { get; }
