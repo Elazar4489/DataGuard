@@ -4,7 +4,7 @@ using System.Text;
 
 namespace DataGuard.Models
 {
-    internal class Dataset
+    public class Dataset
     {
         public List<Record> Records { get; }
         public Dataset() 
