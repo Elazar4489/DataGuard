@@ -20,7 +20,7 @@ namespace DataGuard.Models.Classes
             LoadResult loadResult = new LoadResult();
             try
             {
-                loadResult.Data= File.ReadAllLines(Path);
+                loadResult.Data= File.ReadAllLines(Path).ToList();
                 loadResult.ExecutedSuccessfully = true;
             }
             catch (FileNotFoundException ex)

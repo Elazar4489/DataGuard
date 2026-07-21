@@ -7,6 +7,6 @@ namespace DataGuard.Models.Interfaces
 {
     public interface ISaver
     {
-       SaveResult Save();
+       SaveResult Save(List<string> rows);
     }
 }

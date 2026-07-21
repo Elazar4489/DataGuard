@@ -9,12 +9,12 @@ namespace DataGuard.Models.Results
     {
         public bool ExecutedSuccessfully { get; }
         public List<string> Errors { get; }
-        public List<Record> Record { get; set; }
+        public Dataset Record { get; set; }
         public ParserResult()
         {
             ExecutedSuccessfully = false;
             Errors = new List<string>();
-            Record = new List<Record>();
+            Record = new Dataset();
         }
     }
 }

@@ -10,13 +10,13 @@ namespace DataGuard.Models.Results
     {
         public bool ExecutedSuccessfully { get; set; }
         public List<string> Errors { get; set; }
-        public string[]? Data { get; set; }
+        public List<string> Data { get; set; }
 
-        public LoadResult(string[]? data = null)
+        public LoadResult()
         {
             ExecutedSuccessfully = false;
             Errors = new List<string>();
-            Data = data;
+            Data = new List<string> ();
         }
     }
 }
