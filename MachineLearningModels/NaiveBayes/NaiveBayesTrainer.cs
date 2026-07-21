@@ -28,7 +28,7 @@ namespace DataGuard.MachineLearningModels.NaiveBayes
             
             if (labels.Where(l => l == null).Count() > 0)
             {
-                throw new NaiveBayesTrainigExeption($"Got Trainig data but there are some with NO labels");
+                throw new TrainingException($"Got Training data but there are some with NO labels");
             }
             return labels.OfType<string>().Distinct().ToList();
         }
