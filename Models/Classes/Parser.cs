@@ -25,7 +25,7 @@ namespace DataGuard.Models.Classes
                         Dictionary<string, string> row = Enumerable
                                 .Range(0, keys.Length-1)
                                 .ToDictionary(i => keys[i], i => values[i]);
-                        result.Record.AddRecord(new Record(row, values[-1]));
+                        result.Record.AddRecord(new Record(row, values[values.Length-1]));
                     }
                     catch (ArgumentOutOfRangeException ex)
                     {
@@ -34,7 +34,7 @@ namespace DataGuard.Models.Classes
                 }
             }
             catch (ArgumentOutOfRangeException ex)
-            { 
+            {
                 result.Errors.Add(ex.Message+"the file is empty"); 
             }
             return result;

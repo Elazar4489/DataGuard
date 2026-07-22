@@ -65,9 +65,11 @@ namespace DataGuard.OutputServices.formatters
             else
             {
                 format += $"Prediction Result: {prediction.PredictionResult} \n";
+                float sum = prediction.EvaluationResult.Values.Sum();
                 foreach (var (k,v) in prediction.EvaluationResult)
                 {
-                    format += $"{k}: {v:F2}%\n";
+                     
+                    format += $"{k}: {v/sum*100:F2}%\n";
                 }
             }
             return format;

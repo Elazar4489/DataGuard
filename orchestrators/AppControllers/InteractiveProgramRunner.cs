@@ -71,7 +71,7 @@ namespace DataGuard.orchestrator.AppControllers
                     return null;
                 data[feature] = value;
             }
-            return new Record(data);
+            return new Record(data, null);
         }
 
         
