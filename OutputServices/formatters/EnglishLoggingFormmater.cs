@@ -51,12 +51,25 @@ namespace DataGuard.OutputServices.formatters
                 format += $"Error: {trainingResult.Error} \n";
             }
             else
-                format += "Training Model Success!";
+                format += $"Training Model Success! training on: {trainingResult.Lines}";
             return format;
         }
         public string FormatPrediction(Prediction prediction)
         {
-            string format = "";
+            string format = "\n=== Prediction ===\n";
+            if (!prediction.HasPrediction)
+            {
+                format += $"Prediction Failed!\n";
+                format += $"Error: {prediction.Error} \n";
+            }
+            else
+            {
+                format += $"Prediction Result: {prediction.PredictionResult} \n";
+                foreach (var (k,v) in prediction.EvaluationResult)
+                {
+                    format += $"{k}: {v:F2}%\n";
+                }
+            }
             return format;
         }
 
