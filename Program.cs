@@ -29,7 +29,7 @@ namespace DataGuard
             }
 
             IModelTrainer modelTrainer = new NaiveBayesTrainer();
-            IModelPredicter modelPredicter = new ();
+            IModelPredicter modelPredicter = new NaiveBayesPredicter();
             MLPipeLine mlPipeLine = new(modelTrainer, modelPredicter);
             ILoader loader = new CSVLoader(inputPath);
             ISaver saver = new Saver(outputPath);

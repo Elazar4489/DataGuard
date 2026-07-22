@@ -23,11 +23,13 @@ namespace DataGuard.MachineLearningModels.NaiveBayes
                 {
                     if (model.Cond.TryGetValue((lable, feature, value), out float val))
                     {
+                        Console.WriteLine($"{lable},{feature}, {value}");
                         score *= val;
                     }
                     else
                     {
                         score *= model.Unseen[(lable, feature)];
+                        Console.WriteLine($"{lable} : {feature}");
                     }
                 }
                 evaluationResult.Add(lable, score);
