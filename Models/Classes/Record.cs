@@ -8,7 +8,7 @@ namespace DataGuard.Models.Classes
     {
         public Dictionary<string, string> Featuers{ get; }
         public string? Label { get; set; }
-        public Record(Dictionary<string, string> featuers, string? label = null) 
+        public Record(Dictionary<string, string> featuers, string? label) 
         {
             Featuers = featuers;
             Label = label; 
