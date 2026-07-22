@@ -22,7 +22,6 @@ namespace DataGuard.MachineLearningModels.NaiveBayes
                 foreach (var (feature, value) in record.Featuers)
                 {
                     if (model.Cond.TryGetValue((lable, feature, value), out float val))
-                    //if (model.Cond.ContainsKey((lable, feature, value)))
                     {
                         score *= val;
                     }
@@ -40,9 +39,9 @@ namespace DataGuard.MachineLearningModels.NaiveBayes
             }
             if (string.IsNullOrEmpty(bestLabel))
             {
-                return new Prediction(bestLabel, evaluationResult, false, "Prediction didn't create.");
+                return Prediction.Fail("Prediction didn't create.");
             }
-            return new Prediction(bestLabel, evaluationResult, true, "");
+            return Prediction.Success(bestLabel, evaluationResult);
         }
     }
 }

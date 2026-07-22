@@ -12,7 +12,7 @@ namespace DataGuard.OutputServices.formatters
             if (!loadResult.ExecutedSuccessfully)
             {
                 format += $"Loading Failed!\n";
-                format += $"Error: {loadResult.Errors} \n";
+                format += $"Error: {string.Join(",", loadResult.Errors)} \n";
             }
             else
                 format += "Loading From File Success!";
@@ -24,7 +24,7 @@ namespace DataGuard.OutputServices.formatters
             if (!saveResult.ExecutedSuccessfully)
             {
                 format += $"Saving Failed!\n";
-                format += $"Error: {saveResult.Errors} \n";
+                format += $"Error: {string.Join(",", saveResult.Errors)} \n";
             }
             else
                 format += "Saving To File Success!";
@@ -36,7 +36,7 @@ namespace DataGuard.OutputServices.formatters
             if (!parserResult.ExecutedSuccessfully)
             {
                 format += $"Parsing Failed!\n";
-                format += $"Error: {parserResult.Errors} \n";
+                format += $"Error: {string.Join(",", parserResult.Errors)} \n";
             }
             else
                 format += "Parsing Data Success!";
