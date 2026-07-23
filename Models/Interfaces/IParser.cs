@@ -9,5 +9,6 @@ namespace DataGuard.Models.Interfaces
     public interface IParser
     {
         ParserResult Parse(List<string> rows);
+        List<string> DeParser(Dataset dataset);
     }
 }

@@ -13,7 +13,7 @@ namespace DataGuard
 {
     public class Program
     {
-        public static List<int> lengthOptions = new([1]); // in every option we should add here
+        public static List<int> lengthOptions = new([1, 2]); // in every option we should add here
         public static void Main(string[] parameters)
         {
             if (!IsValidLength(parameters.Length))
@@ -21,22 +21,24 @@ namespace DataGuard
                 Console.WriteLine($"invalid parameters: {string.Join(",",parameters)}");
                 return;
             }
-            string inputPath = parameters[0];
-            string outputPath = "";
+            string trainingPath = parameters[0];
+            string inputPath = "";
+            string outputPath = "predictions.csv";
             if (parameters.Length > 1)
             {
-                outputPath = parameters[1];
+                inputPath = parameters[1];
             }
 
             IModelTrainer modelTrainer = new NaiveBayesTrainer();
             IModelPredicter modelPredicter = new NaiveBayesPredicter();
             MLPipeLine mlPipeLine = new(modelTrainer, modelPredicter);
-            ILoader loader = new CSVLoader(inputPath);
+            ILoader loader = new CSVLoader(trainingPath);
+            ILoader loaderInput = new CSVLoader(inputPath);
             ISaver saver = new Saver(outputPath);
             IParser parser = new Parser();
 
             IAppController appController = ChooseStrategyAppController(parameters);
-            appController.Run(mlPipeLine, loader, parser, saver);
+            appController.Run(mlPipeLine, loader, parser, saver, loaderInput);
 
         }
 
@@ -56,10 +58,12 @@ namespace DataGuard
             IInteractive interactive = new ConsoleInteractive();
             IMenuFormatter menuFormatter = new EnglishMenuFormatter();
 
+            if (parameters.Length > 1)
+            {
+                IAppController appControllerBatch = new BatchProgramRunner(logger, loggingFormatter);
+                return appControllerBatch;
 
-            //should add here if for every option
-
-            // if contain "1":
+            }
 
             IAppController appController = new InteractiveProgramRunner(logger, loggingFormatter,menuFormatter, interactive );
             return appController;
@@ -68,6 +72,6 @@ namespace DataGuard
     
             
 
-        }
+        } 
     }
 }
