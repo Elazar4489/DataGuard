@@ -18,7 +18,7 @@ namespace DataGuard.Models.Classes
             SaveResult result = new SaveResult();
             try
             {
-                File.AppendAllLines(Path, rows);
+                File.WriteAllLines(Path, rows);
                 result.ExecutedSuccessfully = true;
             }
             catch { result.Errors.Add("Saving to file was filde"); }

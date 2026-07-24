@@ -24,7 +24,7 @@ namespace DataGuard.orchestrator.AppControllers
             _menuFormatter = menuFormatter;
             _interactive = interactive;
         }
-        public void Run(MLPipeLine MLPipeLine, ILoader loader, IParser parser, ISaver saver)
+        public void Run(MLPipeLine MLPipeLine, ILoader loader, IParser parser, ISaver saver, ILoader? loaderInput = null)
         {
             // step 1 : loading from the loader
             LoadResult loadResult = loader.Load();
