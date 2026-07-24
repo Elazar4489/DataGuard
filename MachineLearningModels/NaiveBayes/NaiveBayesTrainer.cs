@@ -24,6 +24,10 @@ namespace DataGuard.MachineLearningModels.NaiveBayes
 
         private List<string> GetLables(Dataset dataset)
         {
+            if (dataset.Records.Count == 0)
+            {
+                throw new TrainingException($"Empty training set");
+            }
             List<string?> labels = dataset.Records.Select(r=> r.Label).ToList();
             
             if (labels.Where(l => l == null).Count() > 0)

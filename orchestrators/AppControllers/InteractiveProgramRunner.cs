@@ -37,6 +37,7 @@ namespace DataGuard.orchestrator.AppControllers
             //step 3 : Training Model
             TrainingResult trainingResult = MLPipeLine.TrainModel(parserResult.Record);
             _logger.Log(_loggingFormatter.FormatTraining(trainingResult));
+            if (! trainingResult.IsSuccess) return; 
 
             //step 4: loop and predict
             List<string> features = parserResult.Record.Records[0].Featuers.Keys.ToList();
@@ -54,6 +55,8 @@ namespace DataGuard.orchestrator.AppControllers
                 }
                 
             }
+
+            
             
 
 
